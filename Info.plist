@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.alabash.guard</string>
+    <key>CFBundleName</key><string>Alabaş</string>
+    <key>CFBundleExecutable</key><string>Alabash</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>3.0.0</string>
+    <key>CFBundleVersion</key><string>8</string>
+    <key>CFBundleIconFile</key><string>Alabash</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSUIElement</key><true/>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>NSCameraUsageDescription</key><string>Alabaş recognizes your face on this Mac. Only a numeric face profile is stored in Keychain.</string>
+</dict>
+</plist>
