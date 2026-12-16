@@ -45,24 +45,31 @@ enum Greeting: String, CaseIterable {
     }
 }
 
-struct Release: Decodable {
+struct Release {
     static let repository = "Alilock/alabash"
     static let page = URL(string: "https://github.com/\(repository)/releases/latest")!
-    static let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "3.0.0"
-    let tag_name: String
+    static let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0"
+    let tag: String
 
     func newerVersion(than current: String) throws -> String? {
-        let version = String(tag_name.dropFirst(tag_name.hasPrefix("v") ? 1 : 0))
+        let version = String(tag.dropFirst(tag.hasPrefix("v") ? 1 : 0))
         guard version.wholeMatch(of: #/[0-9]+\.[0-9]+\.[0-9]+/#) != nil else {
             throw URLError(.cannotParseResponse)
         }
         return version.compare(current, options: .numeric) == .orderedDescending ? version : nil
     }
 
-    static func latest() async throws -> String? {
-        let url = URL(string: "https://api.github.com/repos/\(repository)/releases/latest")!
-        let (data, response) = try await URLSession.shared.data(for: URLRequest(url: url, timeoutInterval: 12))
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        return try JSONDecoder().decode(Release.self, from: data).newerVersion(than: current)
+    static func latest(than current: String = Release.current) async throws -> String? {
+        // GitHub redirects the public latest page to the release tag, even for HEAD.
+        var request = URLRequest(url: page, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        request.httpMethod = "HEAD"
+        request.httpShouldHandleCookies = false
+        let (_, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200,
+              let url = response.url, url.scheme == "https", url.host == page.host,
+              url.deletingLastPathComponent().path == "/\(repository)/releases/tag" else {
+            throw URLError(.badServerResponse)
+        }
+        return try Release(tag: url.lastPathComponent).newerVersion(than: current)
     }
 }

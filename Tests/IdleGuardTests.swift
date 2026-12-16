@@ -32,12 +32,12 @@ struct Tests {
         precondition(Greeting.lunch.display(custom: "unused") == Greeting.lunch.text)
         precondition(GuardMode.allCases.count == 3)
         for (tag, expected) in [("v3.0.1", "3.0.1"), ("3.10.0", "3.10.0"), ("v3.0.0", nil), ("v2.99.9", nil)] {
-            let candidate = try! Release(tag_name: tag).newerVersion(than: "3.0.0")
+            let candidate = try! Release(tag: tag).newerVersion(than: "3.0.0")
             precondition(candidate == expected)
         }
         for invalid in ["v3.1.0-beta", "v4", "v4.0.0/other", "v4.0.0?test", "4.0.a"] {
             do {
-                _ = try Release(tag_name: invalid).newerVersion(than: "3.0.0")
+                _ = try Release(tag: invalid).newerVersion(than: "3.0.0")
                 preconditionFailure("Invalid tag accepted")
             } catch { }
         }

@@ -67,7 +67,7 @@ final class GuardApp: NSObject, NSApplicationDelegate, ObservableObject {
     @Published private(set) var pausedUntil: Date? { didSet { resetChecks() } }
     private var shortcut: Shortcut?
 
-    var update: String? { try? Release(tag_name: newVersion).newerVersion(than: Release.current) }
+    var update: String? { try? Release(tag: newVersion).newerVersion(than: Release.current) }
     var guardMode: GuardMode {
         get { !automatic ? .manual : onContact ? .contact : .immediate }
         set {
